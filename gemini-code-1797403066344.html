@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CAT TKA Bahasa Indonesia - SD Negeri Gajah 1 Ngoro</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --danger: #dc2626;
+      --fs: 16px;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: var(--fs); line-height: 1.55; }
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .school-title { font-weight: 700; font-size: 15px; line-height: 1.2; }
+    .sub-title { font-size: 12px; opacity: 0.9; }
+    .timer-badge {
+      background: #fff; color: var(--danger); font-weight: 800; padding: 6px 12px;
+      border-radius: 999px; font-size: 15px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .container { max-width: 760px; margin: 0 auto; padding: 14px; padding-bottom: 90px; }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.08); border: 1px solid #e2e8f0;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 10px; padding: 12px 18px; font-weight: 700;
+      font-size: 15px; cursor: pointer; transition: 0.15s; text-align: center;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    .form-control {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 16px; outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+    .reading-box {
+      background: #f8fafc; border-left: 4px solid var(--primary); padding: 14px;
+      border-radius: 8px; margin-bottom: 16px; max-height: 290px; overflow-y: auto;
+      font-size: 0.96em; white-space: pre-line;
+    }
+    .reading-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; font-size: 1.05em; }
+    .badge-type {
+      display: inline-block; background: #e0e7ff; color: #1e40af; font-size: 12px;
+      font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px;
+    }
+    .option-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px;
+      border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+      cursor: pointer; background: #fff;
+    }
+    .option-item.selected { border-color: var(--primary); background: #eff6ff; }
+    .option-item input { margin-top: 4px; transform: scale(1.2); accent-color: var(--primary); }
+    .cat-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.94em; }
+    .cat-table th, .cat-table td { border: 1px solid var(--border); padding: 10px 8px; }
+    .cat-table th { background: #f1f5f9; text-align: center; }
+    .cat-table td.center { text-align: center; width: 78px; }
+    .nav-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: flex; justify-content: space-between; gap: 8px; z-index: 50;
+    }
+    .grid-nomor { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+    .num-btn {
+      padding: 10px 0; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .num-btn.active { outline: 2.5px solid var(--primary); }
+    .num-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .num-btn.ragu { background: var(--warning); color: #fff; border-color: var(--warning); }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      z-index: 100; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: #fff; border-radius: 14px; max-width: 480px; width: 100%;
+      padding: 18px; max-height: 85vh; overflow-y: auto;
+    }
+    .score-circle {
+      width: 110px; height: 110px; border-radius: 50%; background: var(--primary);
+      color: #fff; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; margin: 10px auto; font-weight: 800;
+    }
+    .review-card { border-left: 5px solid var(--border); }
+    .review-card.benar { border-left-color: var(--success); }
+    .review-card.salah { border-left-color: var(--danger); }
+    .pembahasan-box {
+      background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 12px;
+      border-radius: 8px; margin-top: 10px; font-size: 0.92em; color: #14532d;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="school-title">SD NEGERI GAJAH 1 NGORO</div>
+      <div class="sub-title">Simulasi CAT TKA Bahasa Indonesia (30 Soal)</div>
+    </div>
+    <div id="timerBox" class="timer-badge hidden">70:00</div>
+  </div>
+</div>
+
+<!-- HALAMAN 1: LOGIN SISWA -->
+<div id="loginScreen" class="container">
+  <div class="card">
+    <h2 style="margin-top:0; color:var(--primary-dark); font-size:20px;">Identitas Peserta Ujian</h2>
+    <p style="color:var(--muted); font-size:14px; margin-top:-6px;">
+      Silakan isi data diri dengan benar sebelum memulai tes. Waktu pengerjaan <b>70 menit</b>.
+    </p>
+    <div class="form-group">
+      <label>Nama Lengkap Siswa</label>
+      <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Ahmad Dani Pratama">
+    </div>
+    <div class="form-group">
+      <label>Kelas</label>
+      <select id="inputKelas" class="form-control">
+        <option value="6A">Kelas 6A</option>
+        <option value="6B">Kelas 6B</option>
+        <option value="6">Kelas 6</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Nomor Absen</label>
+      <input type="number" id="inputAbsen" class="form-control" placeholder="Contoh: 12">
+    </div>
+    <button class="btn btn-primary" onclick="mulaiUjian()">Mulai Mengerjakan Tes &rarr;</button>
+  </div>
+</div>
+
+<!-- HALAMAN 2: LEMBAR UJIAN -->
+<div id="examScreen" class="container hidden">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px;">
+    <div style="font-weight:800; font-size:16px;">Soal No. <span id="noSoalLabel">1</span> / 30</div>
+    <div style="display:flex; gap:5px;">
+      <button class="btn btn-outline btn-sm" onclick="ubahFont(-1)">A-</button>
+      <button class="btn btn-outline btn-sm" onclick="ubahFont(1)">A+</button>
+      <button class="btn btn-outline btn-sm" onclick="bukaDaftarSoal()">Daftar Soal</button>
+    </div>
+  </div>
+
+  <div class="card" id="soalContainer"></div>
+
+  <div class="nav-bar">
+    <button class="btn btn-outline btn-sm" id="btnPrev" onclick="gantiSoal(-1)">&larr; Sebelumnya</button>
+    <button class="btn btn-warning btn-sm" id="btnRagu" onclick="toggleRagu()">Ragu-ragu</button>
+    <button class="btn btn-primary btn-sm" style="width:auto;" id="btnNext" onclick="gantiSoal(1)">Berikutnya &rarr;</button>
+    <button class="btn btn-success btn-sm hidden" id="btnSelesai" onclick="konfirmasiSelesai()">Selesai & Kirim</button>
+  </div>
+</div>
+
+<!-- HALAMAN 3: HASIL & PEMBAHASAN -->
+<div id="resultScreen" class="container hidden">
+  <div class="card" style="text-align:center;">
+    <div style="font-weight:700; color:var(--muted);">HASIL TKA BAHASA INDONESIA</div>
+    <div id="resIdentitas" style="font-weight:800; font-size:17px; margin-top:4px;"></div>
+    <div class="score-circle">
+      <span style="font-size:12px; font-weight:600;">NILAI</span>
+      <span id="resNilai" style="font-size:32px; line-height:1.1;">0</span>
+    </div>
+    <div id="resStat" style="font-weight:600; margin-bottom:8px;"></div>
+    <div id="statusKirim" style="font-size:13px; padding:8px; border-radius:8px; background:#eff6ff; color:#1e40af;">
+      Mengirim hasil ke Google Sheet guru...
+    </div>
+  </div>
+
+  <h3 style="margin:18px 0 10px;">Koreksi & Pembahasan Lengkap</h3>
+  <div id="reviewContainer"></div>
+</div>
+
+<!-- MODAL DAFTAR SOAL -->
+<div id="modalDaftar" class="modal" onclick="if(event.target===this) tutupDaftarSoal()">
+  <div class="modal-content">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <b>Navigasi Nomor Soal</b>
+      <button class="btn btn-outline btn-sm" onclick="tutupDaftarSoal()">Tutup</button>
+    </div>
+    <div style="font-size:12px; color:var(--muted); margin-top:6px;">
+      Hijau: Terjawab | Kuning: Ragu-ragu | Putih: Belum dijawab
+    </div>
+    <div class="grid-nomor" id="gridNomor"></div>
+    <button class="btn btn-success" style="width:100%; margin-top:16px;" onclick="tutupDaftarSoal(); konfirmasiSelesai();">
+      Selesai & Kirim Semua Jawaban
+    </button>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIw6YjuVwxxMjYkOXSvpsymwOG-Jw9hL5sZYUM_wcFGT4S5Lnr3N4WsxxpU9RuaVRuvQ/exec";
+
+const TEKS = {
+  fabel_ucil: {
+    judul: "Teks Fabel: Hutan dan Hewan yang Cerdik",
+    isi: "Suatu hari di sebuah hutan yang rimbun, terjadi masalah besar yang membuat para penghuni hutan panik. Hari, Rino, dan Bani berkumpul bersama binatang lainnya untuk mencari jalan keluar. Namun, mereka semua hanya diam seribu bahasa karena bingung harus berbuat apa.\n\nMelihat keadaan itu, Ucil memberanikan diri mengusulkan agar mereka meminta bantuan kepada hewan yang paling cerdik di hutan. Teman-temannya menyetujui usul Ucil dan memercayakan tugas penting itu kepadanya. Ucil pun menjalankan kepercayaan tersebut dengan penuh tanggung jawab hingga masalah di hutan berhasil diatasi."
+  },
+  folivora: {
+    judul: "Hewan Pemakan Daun, Apa Itu?",
+    isi: "Hewan bisa dibagi menjadi tiga kelompok berdasarkan makanan mereka. Karnivora, hewan pemakan daging. Contoh hewan karnivora adalah singa. Selanjutnya herbivora, yaitu hewan pemakan tumbuhan. Sapi adalah contoh hewan herbivora. Terakhir, hewan omnivora, yaitu hewan pemakan daging dan tumbuhan, seperti beruang.\n\nDari kelompok herbivora, ada hewan yang hanya makan daun saja. Mereka disebut folivora. Hewan folivora hanya makan daun untuk hidup. Namun, daun itu susah untuk dicerna, apalagi kalau sudah tua. Kadang-kadang daun juga mengandung zat yang bisa berbahaya.\n\nAgar bisa mencerna daun, tubuh hewan folivora punya cara khusus. Mereka punya usus yang panjang agar makanan bisa diproses lebih lama. Tubuh hewan folivora bekerja lebih lambat, jadi tidak terlalu banyak bergerak. Di dalam perut hewan folivora juga ada bakteri baik yang membantu mencerna daun. Beberapa hewan folivora lebih suka daun muda karena lebih lembut dan mudah dimakan.\n\nAda beberapa contoh hewan folivora yang hidup di alam. Misalnya, panda yang makan daun bambu. Ada juga koala yang makan daun eukaliptus. Mereka tinggal di hutan dan sangat bergantung pada daun untuk makan. Karena itu, hutan tempat mereka tinggal harus dijaga supaya mereka bisa terus hidup."
+  },
+  kenthus: {
+    judul: "Kenthus yang Sombong",
+    isi: "Di tengah padang rumput terdapat kolam. Kolam itu dihuni banyak katak. Kenthus adalah anak katak yang paling besar dan kuat. Dia merasa tidak terkalahkan.\n\nSuatu pagi Kenthus melompat di padang rumput. Ada seekor anak lembu. Ia sedang bermain dan berlari-lari. Anak lembu itu menjulurkan lidahnya untuk makan. Lidahnya mengenai Kenthus. Kenthus melompat.\n“Berani makhluk ini mengusikku!” kata Kenthus sembari menuju ke tepi kolam.\nKenthus sampai di tepi kolam.\n“Kenthus, mengapa kamu terengah-engah?” tanya Naka.\n“Wajahmu terlihat pucat,” kata Tata.\n“Lihatlah di padang rumput itu. Makhluk itu sangat sombong. Ia tadi hendak menelanku!” kata Kenthus dengan napas terengah-engah.\n\nKoko, kakak Kenthus, menjelaskan. “Makhluk itu anak lembu. Anak lembu tidak jahat. Lembu tidak makan katak. Ia hanya makan rumput.”\n“Aku tidak percaya. Tadi, aku dikejarnya dan hampir ditendang olehnya,” jawab Kenthus menggebu-gebu.\nKoko hanya diam mendengar adiknya berbicara.\n“Aku sebenarnya bisa melawannya dengan mengembungkan diriku,” lanjut Kenthus dengan bangga.\n“Kamu tidak akan dapat menandingi lembu itu. Perbuatan kamu berbahaya,” kata Koko.\n\nKenthus mengembungkan tubuhnya. Perutnya membesar secara berlebihan. Tiba-tiba ia jatuh lemas. Perutnya terasa sakit. Perlahan-lahan ia mengempiskan tubuhnya. Akhirnya tubuh Kenthus kembali ke ukuran semula.\n“Kenthus, kamu tidak apa-apa?” tanya Koko.\n“Aku baik-baik saja. Maafkan aku, Kak. Aku tidak mendengar kata-katamu,” kata Kenthus sembari menunduk."
+  },
+  apollo: {
+    judul: "Teks Surat: Margaret Hamilton dan Misi Apollo 11",
+    isi: "Pada tahun 1969, tim ilmuwan dan insinyur perangkat lunak bekerja keras menyukseskan misi pendaratan manusia pertama di bulan, Apollo 11. Margaret Hamilton memimpin tim yang menulis kode komputer untuk pesawat ruang angkasa tersebut.\n\nHari-hari menjelang pendaratan sangat menegangkan karena setiap detik sangat menentukan keselamatan para astronaut. Saat pesawat mendekati permukaan bulan, komputer sempat mengirim pesan kesalahan karena kelebihan beban tugas. Berkat kode komputer yang dirancang dengan sangat teliti oleh Margaret Hamilton, sistem mampu memprioritaskan tugas utama sehingga astronaut dapat mendarat di bulan dengan selamat."
+  },
+  kerajinan: {
+    judul: "Teks Prosedur: Membuat Magnet Kulkas dari Mainan Hewan",
+    isi: "Alat dan Bahan: mainan plastik berbentuk hewan, gunting atau pisau pemotong, kertas karton, lem tembak, cat semprot, dan magnet.\n\nLangkah-langkah:\n1. Potong mainan plastik hewan menjadi dua bagian secara memanjang.\n2. Tutup bagian belakang mainan yang berlubang menggunakan kertas karton dan rekatkan dengan lem tembak agar permukaan rata sehingga magnet bisa menempel kuat.\n3. Warnai permukaan mainan menggunakan cat semprot sesuai selera, lalu tunggu hingga kering.\n4. Tempelkan magnet pada bagian belakang karton dengan lem tembak. Magnet kulkas siap digunakan."
+  },
+  air: {
+    judul: "Infografis: Air Putih atau Air Mineral — Apa BEDA-nya?",
+    isi: "Air adalah kebutuhan penting bagi kehidupan sehari-hari. Setiap orang pasti meminumnya setiap hari untuk tetap sehat. Ternyata, air mineral dan air putih berbeda!\n• Air Putih: Air tawar yang telah melalui proses pengolahan/perebusan alami tanpa tambahan mineral khusus, mudah ditemukan, dan cocok dikonsumsi setiap saat untuk memenuhi cairan harian.\n• Air Mineral: Air yang berasal dari sumber pegunungan kaya mineral alami serta mengandung elektrolit yang berfungsi membantu mencegah dehidrasi dan menjaga keseimbangan cairan tubuh setelah beraktivitas berat."
+  },
+  antre: {
+    judul: "Antre, Dong!",
+    isi: "Tia dan Devi sedang berada di Toko Buku Gemar. Mereka mencari buku pelajaran. Setelah menemukan buku yang dicari, mereka menuju ke kasir. Mereka menempati urutan kelima dan keenam. Tak lama kemudian, ada orang yang mengantre di belakang mereka. Mereka sabar menunggu giliran membayar di kasir.\n\nNamun, tiba-tiba seorang pemuda berjalan ke antrean paling depan. Tentu saja, orang-orang yang sudah mengantre lebih dulu memprotes.\n“Tolong, antre, Dik,” kata seorang ibu yang berada di belakangnya.\n“Maaf, Bu, saya harus cepat-cepat. Ini juga hanya satu buku, pasti tidak akan lama. Tidak akan sampai lima menit,” kata pemuda itu.\n“Tidak boleh seperti itu, Nak. Kita harus membudayakan antre. Jika kamu harus cepat-cepat, bolehkah saya tahu alasannya?” ucap ibu itu.\n“Iya, Kak, kita harus antre. Semua yang ada di sini juga ingin cepat dilayani. Apa Kakak tidak malu melihat seorang ibu-ibu saja bersedia mengantre? Kakak yang muda justru bertingkah sebaliknya,” sahut Tia. Devi terlihat hanya diam dan mengangguk.\n\nMendengar ada suara seperti keributan, Pak Satpam pun masuk. Dia menenangkan situasi. Pemuda itu harus tetap mengantre sesuai antrean."
+  },
+  gigi: {
+    judul: "Kenapa Kita Tidak Boleh Malas Menyikat Gigi?",
+    isi: "Apakah kamu sering lupa menyikat gigi sebelum tidur? Kenapa kita tidak boleh malas menyikat gigi? Bayangkan jika kita tidak memiliki gigi. Kita hanya bisa makan makanan lunak saja. Makanan yang tidak perlu digigit atau dikunyah. Oleh karena itu, kita harus merawat gigi.\n\nFaktanya, gigi kita terdiri dari banyak lapisan, lho (ditunjukkan dengan tanda panah pada gambar: lapisan enamel/email di bagian luar, dentin di tengah, serta pulpa yang berisi saraf dan pembuluh darah).\n\nBayangkan jika kita tidak menyikat gigi! Bakteri jahat suka memakan sisa gula. Misalnya sisa kue, keripik, roti, permen, dan yang lainnya. Mereka melepaskan asam yang membuat gigi kita berlubang. Mengerikan, ya! Yuk, rajin menyikat gigi sebelum tidur. Jangan lupa juga menyikat gigi setelah bangun tidur."
+  },
+  puisi: {
+    judul: "Surat untuk Sahabat",
+    isi: "Senyum itu enggan lepas dari bibirmu\nKetika kau melihat kedatanganku\nUluran tanganmu menyambutku\nUntuk selalu bersama dan saling berpegang erat\nMenghadapi segala suka maupun duka\n\nBila sesekali kau marah\nItu karena aku tak mau memahamimu\nBila sesekali aku berbuat salah\nMaafmu selalu terbuka untukku\n\nKata terima kasih kuanggap lebih manis daripada kata maaf\nuntuk segala keceriaan yang selalu kau bagi\nuntuk segala ketulusan hati yang selalu kau beri\ndan untuk kesetiaan yang tak akan pernah lekang oleh masa\n\nBila kita dewasa nanti\ndan jarak juga waktu memisahkan kita\nSatu harapku dalam hati\nKata persahabatan tidak akan pernah menjadi sebuah kenangan"
+  },
+  kerupuk: {
+    judul: "Infografis: Kerupuk Indonesia yang Mendunia",
+    isi: "Kerupuk merupakan camilan renyah favorit masyarakat Indonesia. Berdasarkan catatan sejarah, kerupuk sudah ada dan dikonsumsi masyarakat di Indonesia sejak abad ke-9 dan ke-10, salah satunya adalah kerupuk rambak yang terbuat dari kulit sapi atau kerbau.\n\nKini, kerupuk asal Indonesia semakin mendunia! Data ekspor menunjukkan kerupuk Indonesia telah dikirim ke luar negeri hingga lebih dari 20 juta kilogram per tahun dengan nilai jual mencapai puluhan juta dolar AS. Pada infografis juga ditampilkan gambar berbagai jenis kerupuk khas Indonesia seperti kerupuk rambak, rengginang, kerupuk melarat, dan kerupuk gendar."
+  }
+};
+
+const SOAL_DATA = [
+  {
+    no: 1, teks: "fabel_ucil", tipe: "PG",
+    tanya: "Siapa yang mengusulkan untuk meminta bantuan hewan yang cerdik?",
+    opsi: ["A. Bani.", "B. Ucil.", "C. Rino.", "D. Hari."],
+    kunci: 1,
+    bahas: "Berdasarkan isi teks fabel, tokoh yang memberanikan diri mengusulkan untuk meminta bantuan hewan yang cerdik adalah Ucil (pilihan B)."
+  },
+  {
+    no: 2, teks: "fabel_ucil", tipe: "PG",
+    tanya: "“Mereka diam seribu bahasa.”\nApa arti “diam seribu bahasa” pada teks fabel tersebut?",
+    opsi: [
+      "A. Para binatang di hutan tidak mampu melakukan sesuatu.",
+      "B. Semua binatang di hutan menahan untuk tidak berkomentar.",
+      "C. Penghuni hutan tidak mau mendengarkan pendapat orang lain.",
+      "D. Binatang-binatang di hutan tidak mengetahui masalah yang terjadi."
+    ],
+    kunci: 1,
+    bahas: "Ungkapan 'diam seribu bahasa' bermakna tidak berkata sepatah kata pun atau menahan diri untuk tidak berbicara/berkomentar (pilihan B)."
+  },
+  {
+    no: 3, teks: "fabel_ucil", tipe: "KATEGORI",
+    tanya: "Apa contoh peristiwa yang dapat ditemukan dalam kehidupan sehari-hari berdasarkan kejadian yang dialami Ucil pada cerita tersebut?\nTentukan Sesuai atau Tidak Sesuai untuk setiap pernyataan berikut!",
+    kolom: ["Sesuai", "Tidak Sesuai"],
+    baris: [
+      "A. Tita memberi ide cemerlang yang dapat dilakukan oleh teman-teman di kelas.",
+      "B. Jani menghargai kepercayaan yang diberikan teman-teman sekelas kepada dirinya.",
+      "C. Nina bertanggung jawab dalam menjalankan tugas yang dipercayakan kepadanya."
+    ],
+    kunci: [0, 0, 0],
+    bahas: "Ketiga peristiwa tersebut (memberi ide cemerlang, menghargai kepercayaan teman, dan bertanggung jawab menjalankan tugas) semuanya Sesuai dengan sikap Ucil dalam cerita."
+  },
+  {
+    no: 4, teks: "folivora", tipe: "MCMA",
+    tanya: "Apa saja contoh hewan folivora berdasarkan informasi tersebut?\nKlik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.",
+    opsi: ["A. Sapi.", "B. Koala.", "C. Panda."],
+    kunci: [1, 2],
+    bahas: "Pada paragraf keempat dijelaskan bahwa contoh hewan folivora (khusus pemakan daun) adalah panda (makan daun bambu) dan koala (makan daun eukaliptus), sedangkan sapi termasuk herbivora secara umum."
+  },
+  {
+    no: 5, teks: "folivora", tipe: "PG",
+    tanya: "Bagan mana yang sesuai untuk menggambarkan informasi pada teks tersebut?",
+    opsi: [
+      "A. Pengelompokan Hewan: Karnivora (Singa) | Herbivora (Sapi) -> Folivora (Panda, Koala) | Omnivora (Beruang).",
+      "B. Pengelompokan Hewan: Folivora (Singa, Beruang) | Karnivora (Sapi) | Herbivora (Panda, Koala).",
+      "C. Pengelompokan Hewan: Omnivora (Sapi) -> Folivora (Koala) | Karnivora (Singa) | Herbivora (Panda).",
+      "D. Pengelompokan Hewan: Herbivora (Singa) | Karnivora (Beruang) -> Folivora (Sapi, Panda)."
+    ],
+    kunci: 0,
+    bahas: "Teks membagi hewan menjadi 3 kelompok utama: Karnivora (singa), Herbivora (sapi) yang memiliki subkelompok khusus pemakan daun yaitu Folivora (panda, koala), dan Omnivora (beruang)."
+  },
+  {
+    no: 6, teks: "folivora", tipe: "PG",
+    tanya: "Apa gagasan utama yang disampaikan pada paragraf ketiga teks tersebut?",
+    opsi: [
+      "A. Jenis daun yang cocok untuk hewan folivora.",
+      "B. Pembagian hewan berdasarkan makanan mereka.",
+      "C. Cara khusus tubuh hewan folivora mencerna daun.",
+      "D. Peranan penting hutan bagi kehidupan hewan folivora."
+    ],
+    kunci: 2,
+    bahas: "Kalimat utama paragraf ketiga berbunyi 'Agar bisa mencerna daun, tubuh hewan folivora punya cara khusus' yang kemudian dijelaskan dengan usus panjang, kerja tubuh lambat, dan bakteri baik (pilihan C)."
+  },
+  {
+    no: 7, teks: "kenthus", tipe: "MCMA",
+    tanya: "Apa yang dijelaskan Koko tentang anak lembu?\nKlik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.",
+    opsi: [
+      "Makhluk itu sangat sombong.",
+      "Anak lembu tidak jahat.",
+      "Lembu tidak makan katak."
+    ],
+    kunci: [1, 2],
+    bahas: "Dalam cerita, Koko menjelaskan bahwa anak lembu tidak jahat dan lembu tidak makan katak (ia hanya makan rumput). Yang mengatakan 'makhluk itu sangat sombong' adalah Kenthus."
+  },
+  {
+    no: 8, teks: "kenthus", tipe: "PG",
+    tanya: "Apa kejadian yang membuat Kenthus merasa menyesal?",
+    opsi: [
+      "A. Kenthus hendak ditelan anak lembu di padang rumput.",
+      "B. Kenthus berlari ke tepi kolam hingga terengah-engah.",
+      "C. Kenthus mengembang terlalu besar hingga jatuh lemas.",
+      "D. Kenthus dimarahi Koko karena terlalu menggebu-gebu."
+    ],
+    kunci: 2,
+    bahas: "Kenthus tidak mendengarkan nasihat Koko lalu mengembungkan tubuhnya secara berlebihan hingga perutnya sakit dan jatuh lemas, kemudian ia meminta maaf kepada kakaknya (pilihan C)."
+  },
+  {
+    no: 9, teks: "kenthus", tipe: "KATEGORI",
+    tanya: "Amel telah membaca cerita tersebut. Ia merasakan beberapa reaksi saat membacanya. Bagaimana reaksi Amel saat membaca akhir cerita tersebut?\nKlik pada pilihan Benar atau Salah untuk setiap pernyataan berdasarkan isi teks!",
+    kolom: ["Benar", "Salah"],
+    baris: [
+      "A. Terharu karena Kenthus mau mengakui kesalahannya.",
+      "B. Bahagia karena Kenthus berbaikan dengan anak lembu.",
+      "C. Antusias karena Kenthus bisa membuktikan kekuatannya."
+    ],
+    kunci: [0, 1, 1],
+    bahas: "Pada akhir cerita, Kenthus meminta maaf dan mengakui kesalahannya kepada Koko (Benar). Kenthus tidak bertemu/berbaikan dengan anak lembu (Salah) dan tidak berhasil membuktikan kekuatannya karena justru jatuh lemas (Salah)."
+  },
+  {
+    no: 10, teks: "apollo", tipe: "PG",
+    tanya: "Dalam teks, terdapat kalimat “Hari-hari itu sangat menegangkan.”\nMakna kata menegangkan dalam kalimat tersebut adalah ….",
+    opsi: [
+      "A. membuat orang terus waspada dalam bekerja",
+      "B. menyebabkan orang kehilangan fokus saat bekerja",
+      "C. membuat suasana menjadi serius dan penuh ketakutan",
+      "D. menimbulkan rasa khawatir karena situasi yang genting"
+    ],
+    kunci: 3,
+    bahas: "Kata 'menegangkan' dalam konteks misi ruang angkasa Apollo 11 bermakna menimbulkan rasa khawatir/cemas karena situasi yang genting dan kritis (pilihan D)."
+  },
+  {
+    no: 11, teks: "apollo", tipe: "PG",
+    tanya: "Surat membahas peran kode komputer dalam misi Apollo 11.\nManakah pernyataan yang mendukung ide utama tersebut?",
+    opsi: [
+      "A. Kode komputer mengantar para manusia ke bulan dan Venus.",
+      "B. Kode komputer dibahas dalam rapat setelah misi utama selesai.",
+      "C. Kode komputer membuat astronaut dapat mendarat dengan aman.",
+      "D. Kode komputer mengirim pesan kesalahan saat proses pendaratan."
+    ],
+    kunci: 2,
+    bahas: "Ide utama teks didukung oleh fakta bahwa kode komputer yang dirancang Margaret Hamilton membuat sistem dapat memprioritaskan tugas sehingga astronaut mendarat di bulan dengan aman (pilihan C)."
+  },
+  {
+    no: 12, teks: "apollo", tipe: "KATEGORI",
+    tanya: "Pengalaman Margaret Hamilton mengandung pelajaran hidup. Apa pelajaran penting yang dapat diambil dari suratnya?\nKlik pada pilihan Benar atau Salah untuk setiap pernyataan berdasarkan isi teks!",
+    kolom: ["Benar", "Salah"],
+    baris: [
+      "A. Ketelitian bekerja sangat penting agar tidak terjadi kesalahan.",
+      "B. Bekerja di proyek luar angkasa dapat memotivasi orang lain.",
+      "C. Tanggung jawab terhadap tugas membuat seseorang tetap fokus."
+    ],
+    kunci: [0, 1, 0],
+    bahas: "Pelajaran dari surat Margaret Hamilton adalah pentingnya ketelitian dalam bekerja (Benar) dan tanggung jawab terhadap tugas agar tetap fokus di saat genting (Benar). Teks tidak membahas motivasi bekerja di proyek luar angkasa (Salah)."
+  },
+  {
+    no: 13, teks: "kerajinan", tipe: "PG",
+    tanya: "Berdasarkan teks, benda yang umum digunakan dalam kerajinan adalah ….",
+    opsi: ["A. mainan plastik", "B. cat semprot", "C. magnet", "D. gunting"],
+    kunci: 3,
+    bahas: "Gunting merupakan alat/benda yang paling umum digunakan dalam berbagai pembuatan kerajinan tangan (pilihan D)."
+  },
+  {
+    no: 14, teks: "kerajinan", tipe: "MCMA",
+    tanya: "Langkah kedua mendukung tujuan utama teks karena ….\nKlik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.",
+    opsi: [
+      "membuat permukaan mainan tertutup rapi",
+      "memudahkan anak mewarnai mainan hewan",
+      "menutup lubang agar magnet bisa menempel"
+    ],
+    kunci: [0, 2],
+    bahas: "Langkah kedua adalah menutup bagian belakang mainan yang berlubang dengan kertas karton agar permukaan tertutup rapi dan magnet dapat menempel kuat."
+  },
+  {
+    no: 15, teks: "kerajinan", tipe: "PG",
+    tanya: "Mengapa mainan hewan dibagi menjadi dua bagian?",
+    opsi: [
+      "A. Supaya ukuran mainan lebih besar dan menarik.",
+      "B. Agar mainan bisa menempel di permukaan kulkas.",
+      "C. Karena mainan perlu diwarnai menggunakan cat semprot.",
+      "D. Untuk memudahkan pemberian lem tembak pada mainan."
+    ],
+    kunci: 1,
+    bahas: "Mainan hewan dipotong menjadi dua bagian agar memiliki sisi datar di bagian belakang sehingga dapat ditempeli magnet dan menempel rata di permukaan kulkas (pilihan B)."
+  },
+  {
+    no: 16, teks: "air", tipe: "PG",
+    tanya: "Apa fungsi kandungan elektrolit yang dimiliki air mineral?",
+    opsi: [
+      "A. Menjaga tekanan darah normal.",
+      "B. Meningkatkan fungsi jantung.",
+      "C. Membantu mencegah dehidrasi.",
+      "D. Mempermudah sistem metabolisme tubuh."
+    ],
+    kunci: 2,
+    bahas: "Berdasarkan informasi pada teks, kandungan elektrolit di dalam air mineral berfungsi membantu mencegah dehidrasi (pilihan C)."
+  },
+  {
+    no: 17, teks: "air", tipe: "PG",
+    tanya: "Mengapa air putih lebih cocok untuk dikonsumsi setiap saat?",
+    opsi: [
+      "A. Sumber air putih mudah ditemukan.",
+      "B. Kandungan air putih sangat banyak.",
+      "C. Pengolahan air putih melalui proses alami.",
+      "D. Kandungan pH dalam air putih lebih tinggi."
+    ],
+    kunci: 2,
+    bahas: "Air putih lebih cocok dikonsumsi setiap saat karena pengolahannya melalui proses alami tanpa tambahan mineral khusus yang berlebihan (pilihan C)."
+  },
+  {
+    no: 18, teks: "air", tipe: "KATEGORI",
+    tanya: "Mengapa kata \"BEDA\" pada judul infografis berwarna oranye?\nKlik pilihan Benar atau Salah untuk setiap pernyataan berdasarkan isi teks!",
+    kolom: ["Benar", "Salah"],
+    baris: [
+      "A. Menekankan pokok utama yang ingin disampaikan dalam infografis.",
+      "B. Menonjolkan informasi penting yang sedang dibahas dalam infografis.",
+      "C. Menyesuaikan warna yang mungkin akan disukai pembaca infografis."
+    ],
+    kunci: [0, 0, 1],
+    bahas: "Penggunaan warna kontras (oranye) pada kata 'BEDA' bertujuan menekankan pokok utama (Benar) dan menonjolkan informasi penting yang dibahas (Benar), bukan sekadar selera warna pembaca (Salah)."
+  },
+  {
+    no: 19, teks: "antre", tipe: "PG",
+    tanya: "Siapakah tokoh yang menyelesaikan keributan dalam cerita tersebut?",
+    opsi: ["A. Tia.", "B. Devi.", "C. Kasir.", "D. Pak Satpam."],
+    kunci: 3,
+    bahas: "Pada paragraf terakhir disebutkan: 'Mendengar ada suara seperti keributan, Pak Satpam pun masuk. Dia menenangkan situasi.' (pilihan D)."
+  },
+  {
+    no: 20, teks: "antre", tipe: "MCMA",
+    tanya: "Apa saja peristiwa yang dialami Tia dalam cerita?\nKlik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu!",
+    opsi: [
+      "Mencari dan membeli buku bersama Devi.",
+      "Dinasihati oleh seorang ibu untuk antre.",
+      "Ikut menegur pemuda yang menyerobot antrean."
+    ],
+    kunci: [0, 2],
+    bahas: "Tia mencari dan membeli buku pelajaran bersama Devi, serta ikut menegur pemuda yang menyerobot antrean. Yang dinasihati ibu adalah pemuda tersebut."
+  },
+  {
+    no: 21, teks: "antre", tipe: "KATEGORI",
+    tanya: "Dalam cerita, seorang pemuda mengatakan, “hanya satu buku, pasti tidak akan lama.”\nIntan telah membaca cerita tersebut. Menurutnya, perkataan tersebut tidak dapat dibenarkan. Apa alasan yang mendukung pendapat Intan berdasarkan isi cerita?\nKlik pilihan Mendukung atau Tidak Mendukung untuk setiap pernyataan berdasarkan isi teks!",
+    kolom: ["Mendukung", "Tidak Mendukung"],
+    baris: [
+      "A. Semua orang yang mengantre juga ingin cepat dilayani.",
+      "B. Mengantre membutuhkan kesabaran setiap orang.",
+      "C. Aturan antrean harus dihormati oleh semua orang."
+    ],
+    kunci: [0, 0, 0],
+    bahas: "Ketiga pernyataan tersebut semuanya Mendukung pendapat bahwa penyerobotan antrean tidak dapat dibenarkan sesuai nilai ketertiban dan isi cerita."
+  },
+  {
+    no: 22, teks: "gigi", tipe: "PG",
+    tanya: "Apa penyebab gigi berlubang?",
+    opsi: [
+      "A. Rusaknya enamel pada gigi.",
+      "B. Enamel gigi tidak sekuat tulang.",
+      "C. Pembuluh darah dan saraf sensitif.",
+      "D. Bakteri melepaskan zat asam pada gigi."
+    ],
+    kunci: 3,
+    bahas: "Pada teks dijelaskan: 'Bakteri jahat suka memakan sisa gula... Mereka melepaskan asam yang membuat gigi kita berlubang.' (pilihan D)."
+  },
+  {
+    no: 23, teks: "gigi", tipe: "MCMA",
+    tanya: "Apa yang terjadi pada gigi jika tidak dirawat dengan baik?\nKlik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.",
+    opsi: [
+      "Gigi akan menjadi rusak dan bolong.",
+      "Gigi akan mengunyah makanan lebih lama.",
+      "Gigi akan ditumbuhi oleh bakteri sisa makanan."
+    ],
+    kunci: [0, 2],
+    bahas: "Jika tidak dirawat/disikat, bakteri pemakan sisa makanan akan berkembang dan melepaskan asam sehingga gigi rusak dan berlubang."
+  },
+  {
+    no: 24, teks: "gigi", tipe: "KATEGORI",
+    tanya: "Apa fungsi tanda panah pada gambar teks tersebut?\nKlik pada pilihan Benar atau Salah untuk setiap pertanyaan berdasarkan isi teks!",
+    kolom: ["Benar", "Salah"],
+    baris: [
+      "A. Mempermudah melihat perbedaan kondisi gigi tiap orang.",
+      "B. Menunjukkan lapisan-lapisan gigi yang sedang dijelaskan.",
+      "C. Menggambarkan bentuk dan fungsi dari setiap gigi manusia."
+    ],
+    kunci: [1, 0, 1],
+    bahas: "Sesuai teks 'Faktanya, gigi kita terdiri dari banyak lapisan, lho', tanda panah berfungsi menunjukkan lapisan-lapisan gigi yang dijelaskan (B Benar, sedangkan A dan C Salah)."
+  },
+  {
+    no: 25, teks: "puisi", tipe: "MCMA",
+    tanya: "Larik mana saja yang menunjukkan kerinduan?\nKlik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.",
+    opsi: [
+      "Senyum itu enggan lepas dari bibirmu.",
+      "Uluran tanganmu menyambutku.",
+      "Maafmu selalu terbuka untukku."
+    ],
+    kunci: [0, 1],
+    bahas: "Larik 'Senyum itu enggan lepas dari bibirmu' dan 'Uluran tanganmu menyambutku' menggambarkan kerinduan serta kehangatan saat bertemu sahabat."
+  },
+  {
+    no: 26, teks: "puisi", tipe: "PG",
+    tanya: "“kesetiaan yang tak akan pernah lekang oleh masa”\nMakna pada larik puisi tersebut adalah …",
+    opsi: [
+      "A. Simbol penerimaan, dukungan, dan rasa aman dalam persahabatan.",
+      "B. Ungkapan kebahagiaan saat bertemu seseorang yang lama tidak bertemu.",
+      "C. Penghargaan dan rasa syukur sebagai hal yang berkesan dalam persahabatan.",
+      "D. Lambang hubungan abadi, tetap kuat meski waktu atau jarak memisahkan."
+    ],
+    kunci: 3,
+    bahas: "'Tak akan pernah lekang oleh masa' bermakna tidak rusak atau pudar oleh waktu, melambangkan hubungan persahabatan yang abadi meski dipisahkan waktu dan jarak (pilihan D)."
+  },
+  {
+    no: 27, teks: "puisi", tipe: "PG",
+    tanya: "Pesan apa yang ingin disampaikan dalam puisi tersebut?",
+    opsi: [
+      "A. Persahabatan membuat seseorang harus mengalah demi menjaga hubungan.",
+      "B. Persahabatan harus selalu diutamakan di atas hubungan dengan keluarga.",
+      "C. Persahabatan membutuhkan pengertian, kesetiaan, dan saling menghargai.",
+      "D. Persahabatan sering diuji oleh konflik sehingga tidak selalu bertahan."
+    ],
+    kunci: 2,
+    bahas: "Isi keseluruhan puisi mengajarkan bahwa persahabatan sejati membutuhkan saling pengertian, memaafkan, kesetiaan, dan rasa syukur/menghargai (pilihan C)."
+  },
+  {
+    no: 28, teks: "kerupuk", tipe: "PG",
+    tanya: "Apa nama kerupuk yang sudah dikonsumsi sejak lama?",
+    opsi: ["A. Rengginang.", "B. Melarat.", "C. Rambak.", "D. Gendar."],
+    kunci: 2,
+    bahas: "Berdasarkan sejarah kuliner Indonesia pada infografis, kerupuk yang sudah ada dan dikonsumsi sejak lama (abad ke-9/ke-10) adalah kerupuk rambak (pilihan C)."
+  },
+  {
+    no: 29, teks: "kerupuk", tipe: "KATEGORI",
+    tanya: "Mengapa kerupuk asal Indonesia semakin mendunia?\nKlik pada pilihan Benar atau Salah untuk setiap pernyataan berdasarkan isi teks!",
+    kolom: ["Benar", "Salah"],
+    baris: [
+      "A. Memiliki nilai jual ke luar negeri hingga puluhan juta dolar.",
+      "B. Sudah ada di Indonesia sejak abad ke-9 dan ke-10.",
+      "C. Dikirim ke luar negeri lebih dari 20 juta kilogram."
+    ],
+    kunci: [0, 1, 0],
+    bahas: "Alasan kerupuk Indonesia mendunia adalah nilai ekspornya mencapai puluhan juta dolar (Benar) dan dikirim lebih dari 20 juta kilogram ke luar negeri (Benar). Keberadaannya sejak abad ke-9 merupakan sejarah asal-usulnya di dalam negeri (Salah)."
+  },
+  {
+    no: 30, teks: "kerupuk", tipe: "KATEGORI",
+    tanya: "Mengapa terdapat gambar berbagai jenis kerupuk pada teks tersebut?\nKlik pilihan Benar atau Salah untuk setiap pernyataan berdasarkan isi teks!",
+    kolom: ["Benar", "Salah"],
+    baris: [
+      "A. Menggambarkan aneka ragam kerupuk yang terdapat di Indonesia.",
+      "B. Menginformasikan macam-macam kerupuk yang dikenal di Indonesia.",
+      "C. Memberikan informasi tentang bahan-bahan kerupuk di Indonesia."
+    ],
+    kunci: [0, 0, 1],
+    bahas: "Gambar berbagai kerupuk bertujuan menggambarkan aneka ragam kerupuk (Benar) dan menginformasikan macam-macam kerupuk di Indonesia (Benar), bukan menjelaskan rincian bahan pembuatannya (Salah)."
+  }
+];
+
+let currentIdx = 0;
+let jawabanSiswa = new Array(SOAL_DATA.length).fill(null);
+let raguSiswa = new Array(SOAL_DATA.length).fill(false);
+let sisaDetik = 70 * 60;
+let timerInterval = null;
+let waktuMulai = null;
+let fontSize = 16;
+
+function ubahFont(delta) {
+  fontSize = Math.min(22, Math.max(14, fontSize + delta));
+  document.documentElement.style.setProperty('--fs', fontSize + 'px');
+}
+
+function mulaiUjian() {
+  const nama = document.getElementById('inputNama').value.trim();
+  const absen = document.getElementById('inputAbsen').value.trim();
+  if (!nama || !absen) {
+    alert('Harap isi Nama Lengkap dan Nomor Absen terlebih dahulu!');
+    return;
+  }
+  waktuMulai = Date.now();
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('timerBox').classList.remove('hidden');
+  renderSoal(0);
+  jalankanTimer();
+}
+
+function jalankanTimer() {
+  timerInterval = setInterval(() => {
+    sisaDetik--;
+    if (sisaDetik <= 0) {
+      clearInterval(timerInterval);
+      sisaDetik = 0;
+      updateTampilanTimer();
+      alert('Waktu 70 menit telah habis! Jawaban Anda akan otomatis dikirim.');
+      selesaikanUjian();
+      return;
+    }
+    updateTampilanTimer();
+  }, 1000);
+}
+
+function updateTampilanTimer() {
+  const m = Math.floor(sisaDetik / 60);
+  const s = sisaDetik % 60;
+  document.getElementById('timerBox').textContent =
+    String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function renderSoal(idx) {
+  currentIdx = idx;
+  const s = SOAL_DATA[idx];
+  const t = TEKS[s.teks];
+  document.getElementById('noSoalLabel').textContent = s.no;
+
+  let badgeText = s.tipe === 'PG' ? 'Pilihan Ganda (Pilih 1)' :
+                  s.tipe === 'MCMA' ? 'PG Kompleks (Pilih lebih dari 1)' :
+                  'PG Kompleks Kategori (Tabel Pernyataan)';
+
+  let html = `
+    <div class="reading-box">
+      <div class="reading-title">${t.judul}</div>
+      <div>${t.isi}</div>
+    </div>
+    <span class="badge-type">${badgeText}</span>
+    <div style="font-weight:700; margin-bottom:14px; white-space:pre-line;">${s.tanya}</div>
+  `;
+
+  if (s.tipe === 'PG') {
+    s.opsi.forEach((op, i) => {
+      const checked = jawabanSiswa[idx] === i;
+      html += `
+        <label class="option-item ${checked ? 'selected' : ''}" onclick="pilihPG(${idx}, ${i})">
+          <input type="radio" name="pg_${idx}" ${checked ? 'checked' : ''}>
+          <span>${op}</span>
+        </label>
+      `;
+    });
+  } else if (s.tipe === 'MCMA') {
+    const arr = jawabanSiswa[idx] || [];
+    s.opsi.forEach((op, i) => {
+      const checked = arr.includes(i);
+      html += `
+        <label class="option-item ${checked ? 'selected' : ''}">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="pilihMCMA(${idx}, ${i}, this.checked)">
+          <span>${op}</span>
+        </label>
+      `;
+    });
+  } else if (s.tipe === 'KATEGORI') {
+    const arr = jawabanSiswa[idx] || new Array(s.baris.length).fill(null);
+    html += `
+      <table class="cat-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;">Pernyataan</th>
+            <th>${s.kolom[0]}</th>
+            <th>${s.kolom[1]}</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    s.baris.forEach((b, rIdx) => {
+      html += `
+        <tr>
+          <td>${b}</td>
+          <td class="center"><input type="radio" name="kat_${idx}_${rIdx}" ${arr[rIdx]===0?'checked':''} onchange="pilihKategori(${idx}, ${rIdx}, 0)"></td>
+          <td class="center"><input type="radio" name="kat_${idx}_${rIdx}" ${arr[rIdx]===1?'checked':''} onchange="pilihKategori(${idx}, ${rIdx}, 1)"></td>
+        </tr>
+      `;
+    });
+    html += `</tbody></table>`;
+  }
+
+  document.getElementById('soalContainer').innerHTML = html;
+  document.getElementById('btnPrev').disabled = (idx === 0);
+  if (idx === SOAL_DATA.length - 1) {
+    document.getElementById('btnNext').classList.add('hidden');
+    document.getElementById('btnSelesai').classList.remove('hidden');
+  } else {
+    document.getElementById('btnNext').classList.remove('hidden');
+    document.getElementById('btnSelesai').classList.add('hidden');
+  }
+}
+
+function pilihPG(idx, val) {
+  jawabanSiswa[idx] = val;
+  renderSoal(idx);
+}
+
+function pilihMCMA(idx, val, isChecked) {
+  let arr = jawabanSiswa[idx] ? [...jawabanSiswa[idx]] : [];
+  if (isChecked && !arr.includes(val)) arr.push(val);
+  if (!isChecked) arr = arr.filter(x => x !== val);
+  arr.sort();
+  jawabanSiswa[idx] = arr.length > 0 ? arr : null;
+  renderSoal(idx);
+}
+
+function pilihKategori(idx, rIdx, val) {
+  let arr = jawabanSiswa[idx] ? [...jawabanSiswa[idx]] : new Array(SOAL_DATA[idx].baris.length).fill(null);
+  arr[rIdx] = val;
+  jawabanSiswa[idx] = arr;
+}
+
+function toggleRagu() {
+  raguSiswa[currentIdx] = !raguSiswa[currentIdx];
+  alert(raguSiswa[currentIdx] ? 'Soal ditandai Ragu-ragu.' : 'Tanda Ragu-ragu dihapus.');
+}
+
+function gantiSoal(delta) {
+  const next = currentIdx + delta;
+  if (next >= 0 && next < SOAL_DATA.length) renderSoal(next);
+}
+
+function sudahTerjawab(idx) {
+  const j = jawabanSiswa[idx];
+  if (j === null) return false;
+  if (Array.isArray(j)) return j.every(v => v !== null);
+  return true;
+}
+
+function bukaDaftarSoal() {
+  let html = '';
+  SOAL_DATA.forEach((s, i) => {
+    let cls = 'num-btn';
+    if (i === currentIdx) cls += ' active';
+    if (raguSiswa[i]) cls += ' ragu';
+    else if (sudahTerjawab(i)) cls += ' answered';
+    html += `<button class="${cls}" onclick="tutupDaftarSoal(); renderSoal(${i})">${s.no}</button>`;
+  });
+  document.getElementById('gridNomor').innerHTML = html;
+  document.getElementById('modalDaftar').classList.add('open');
+}
+
+function tutupDaftarSoal() {
+  document.getElementById('modalDaftar').classList.remove('open');
+}
+
+function konfirmasiSelesai() {
+  const belum = SOAL_DATA.filter((_, i) => !sudahTerjawab(i)).length;
+  const pesan = belum > 0
+    ? `Masih ada ${belum} soal yang belum dijawab lengkap. Yakin ingin mengakhiri ujian dan mengirim hasil?`
+    : 'Apakah Anda yakin ingin mengakhiri ujian dan mengirim jawaban sekarang?';
+  if (confirm(pesan)) selesaikanUjian();
+}
+
+function cekBenar(soal, jwb) {
+  if (jwb === null) return false;
+  if (soal.tipe === 'PG') return jwb === soal.kunci;
+  if (soal.tipe === 'MCMA') {
+    if (!Array.isArray(jwb) || jwb.length !== soal.kunci.length) return false;
+    return soal.kunci.every((v, i) => v === jwb[i]);
+  }
+  if (soal.tipe === 'KATEGORI') {
+    if (!Array.isArray(jwb)) return false;
+    return soal.kunci.every((v, i) => v === jwb[i]);
+  }
+  return false;
+}
+
+function formatJawabanTeks(soal, jwb) {
+  if (jwb === null) return 'Kosong';
+  if (soal.tipe === 'PG') return soal.opsi[jwb] ? soal.opsi[jwb].substring(0, 2) : '-';
+  if (soal.tipe === 'MCMA') return jwb.map(i => ['A','B','C','D'][i]).join(', ');
+  if (soal.tipe === 'KATEGORI') {
+    return jwb.map(v => v === null ? '-' : soal.kolom[v]).join(' | ');
+  }
+  return '-';
+}
+
+function selesaikanUjian() {
+  clearInterval(timerInterval);
+  document.getElementById('examScreen').classList.add('hidden');
+  document.getElementById('timerBox').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  const nama = document.getElementById('inputNama').value.trim();
+  const kelas = document.getElementById('inputKelas').value;
+  const absen = document.getElementById('inputAbsen').value.trim();
+
+  let jumlahBenar = 0;
+  let detailJawaban = [];
+  let reviewHtml = '';
+
+  SOAL_DATA.forEach((s, i) => {
+    const isBenar = cekBenar(s, jawabanSiswa[i]);
+    if (isBenar) jumlahBenar++;
+    const jwbTeks = formatJawabanTeks(s, jawabanSiswa[i]);
+    const kunciTeks = formatJawabanTeks(s, s.kunci);
+    detailJawaban.push((isBenar ? '[B] ' : '[S] ') + jwbTeks);
+
+    reviewHtml += `
+      <div class="card review-card ${isBenar ? 'benar' : 'salah'}">
+        <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px;">
+          <span>Soal No. ${s.no}</span>
+          <span style="color:${isBenar ? 'var(--success)' : 'var(--danger)'};">
+            ${isBenar ? '&#10004; BENAR' : '&#10008; SALAH'}
+          </span>
+        </div>
+        <div style="font-size:0.95em; margin-bottom:8px; white-space:pre-line;">${s.tanya}</div>
+        <div style="font-size:0.9em;"><b>Jawaban Kamu:</b> ${jwbTeks}</div>
+        <div style="font-size:0.9em; color:var(--success);"><b>Kunci Jawaban:</b> ${kunciTeks}</div>
+        <div class="pembahasan-box"><b>Pembahasan:</b> ${s.bahas}</div>
+      </div>
+    `;
+  });
+
+  const nilaiAkhir = Math.round((jumlahBenar / SOAL_DATA.length) * 100);
+  const detikTerpakai = Math.max(1, Math.round((Date.now() - waktuMulai) / 1000));
+  const durasiTeks = Math.floor(detikTerpakai / 60) + ' mnt ' + (detikTerpakai % 60) + ' dtk';
+
+  document.getElementById('resIdentitas').textContent = `${nama} (Kelas ${kelas} / Absen ${absen})`;
+  document.getElementById('resNilai').textContent = nilaiAkhir;
+  document.getElementById('resStat').textContent = `Benar ${jumlahBenar} dari 30 soal • Waktu: ${durasiTeks}`;
+  document.getElementById('reviewContainer').innerHTML = reviewHtml;
+  window.scrollTo(0, 0);
+
+  const payload = {
+    nama: nama,
+    kelas: kelas,
+    absen: absen,
+    nilai: nilaiAkhir,
+    benar: jumlahBenar,
+    durasi: durasiTeks,
+    detailJawaban: detailJawaban
+  };
+
+  if (typeof google !== 'undefined' && google.script && google.script.run) {
+    google.script.run
+      .withSuccessHandler(() => {
+        tampilkanStatusSukses();
+      })
+      .withFailureHandler(() => {
+        kirimViaFetch(payload);
+      })
+      .simpanHasilSiswa(payload);
+  } else {
+    kirimViaFetch(payload);
+  }
+}
+
+function kirimViaFetch(payload) {
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    tampilkanStatusSukses();
+  })
+  .catch((err) => {
+    const box = document.getElementById('statusKirim');
+    box.style.background = '#fee2e2';
+    box.style.color = '#991b1b';
+    box.textContent = 'Gagal mengirim ke Google Sheet: ' + err.message;
+  });
+}
+
+function tampilkanStatusSukses() {
+  const box = document.getElementById('statusKirim');
+  box.style.background = '#dcfce7';
+  box.style.color = '#166534';
+  box.innerHTML = '&#10004; <b>Berhasil!</b> Nilai dan jawaban Anda sudah tersimpan otomatis di Google Sheet guru.';
+}
+</script>
+</body>
+</html>
